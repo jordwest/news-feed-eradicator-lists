@@ -12,9 +12,9 @@ export const site: Site = {
 					type: 'hide',
 					paths: 'inherit',
 					selectors: [
-						// New X web app (late 2026): no data-testid attributes; timelines are rendered inside a div with id "urt:<timeline>".
+						// New X web app (late 2026): no data-testid attributes; posts are rendered as li[data-index] inside a timeline <section>.
 						// Targets the wrapper around the timeline <section> because X replaces the <section> when switching to a list tab.
-						'main div:has(> section[aria-labelledby] [id^="urt:"])',
+						'main div:has(> section[aria-labelledby] li[data-index])',
 						// Legacy X web app
 						'div[data-testid="primaryColumn"] > div > div > section[role="region"]',
 						'div[aria-label="Home timeline"] > div > section[role="region"]', // Fallback but only works if X is set to English
@@ -55,7 +55,7 @@ export const site: Site = {
 					paths: '*',
 					selectors: [
 						// New X web app (late 2026)
-						'aside section:has([id^="urt:explore-sidebar"])',
+						'aside section:has(a[href^="/search"])',
 						// Legacy X web app
 						'section:has(div[aria-label="Timeline: Trending now"])',
 						'div[aria-label="Timeline: Trending now"]'
