@@ -22,7 +22,7 @@ export const site: Site = {
 					title: 'Shorts button',
 					type: 'remove',
 					paths: '*',
-					selectors: ['ytd-guide-entry-renderer:has(a[title="Shorts"])', 'ytd-mini-guide-entry-renderer:has(a[title="Shorts"])'],
+					selectors: ['ytd-guide-entry-renderer:has(a[title="Shorts"])', 'ytd-mini-guide-entry-renderer:has(a[title="Shorts"])', 'ytd-mini-guide-entry-renderer:has(a[href="/shorts/"])'],
 				},
 				{
 					id: regionId('explore-nav'),
