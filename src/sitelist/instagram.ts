@@ -37,7 +37,21 @@ export const site: Site = {
             type: 'remove',
             paths: ['/explore/'],
             selectors: ['main div:has(> div > div > a[href^="/p/"])']
-        }
+        },
+		{
+			// Matches the Reels tab (/reels/) and the per-reel URLs it switches to while
+			// scrolling (/reels/<id>/). Single shared reels (/reel/<id>/) are left alone.
+			// Uses 'remove' rather than 'hide' so Instagram pauses the playing reel
+			// instead of continuing to play audio behind the quote (see jordwest/news-feed-eradicator#516).
+			id: regionId('reels'),
+			title: 'Reels',
+			type: 'remove',
+			paths: [{ regexp: '^/reels/' }],
+			selectors: ['main > div:has(video)', 'main > div[role="toolbar"]'],
+			inject: {
+				mode: 'before',
+			}
+		}
 	]
 }
 
